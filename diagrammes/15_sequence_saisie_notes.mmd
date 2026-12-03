@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor AgentSaisie
+    participant PageSaisie
+    participant Systeme
+    participant BaseDonnees
+
+    AgentSaisie->>PageSaisie: Sélectionne session et examen
+    PageSaisie->>BaseDonnees: Récupère candidats et matières
+    BaseDonnees-->>PageSaisie: Affiche tableau de saisie
+    AgentSaisie->>PageSaisie: Saisit notes pour un candidat
+    PageSaisie->>Systeme: Soumet notes
+    Systeme->>Systeme: Valide notes (0-20)
+    Systeme->>Systeme: Calcule moyenne
+    Systeme->>Systeme: Détermine mention et décision
+    Systeme-->>PageSaisie: Affiche résultats calculés
+
+    par Enregistrement
+        AgentSaisie->>PageSaisie: Clique "Enregistrer"
+        PageSaisie->>Systeme: Demande enregistrement
+        Systeme->>BaseDonnees: Enregistre notes
+        Systeme->>BaseDonnees: Crée/MAJ résultat
+        Systeme-->>PageSaisie: Confirmation
+        PageSaisie-->>AgentSaisie: "Notes enregistrées"
+    end

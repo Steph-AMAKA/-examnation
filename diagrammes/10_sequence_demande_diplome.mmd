@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor Candidat
+    participant PageDiplome
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageDiplome: Accède page demande diplôme
+    PageDiplome-->>Candidat: Affiche formulaire
+    Candidat->>PageDiplome: Remplit formulaire (examen, documents, adresse)
+    PageDiplome->>Systeme: Soumet demande
+    Systeme->>BaseDonnees: Vérifie résultat admis
+    BaseDonnees-->>Systeme: Résultat admis confirmé
+    Systeme->>BaseDonnees: Crée demande diplôme
+    Systeme->>Systeme: Génère code de suivi
+    Systeme-->>PageDiplome: Confirmation avec code
+    PageDiplome-->>Candidat: Affiche confirmation et code de suivi
+
+    par Candidat suit dossier
+        Candidat->>PageDiplome: Saisit code de suivi
+        PageDiplome->>BaseDonnees: Recherche demande
+        BaseDonnees-->>PageDiplome: Statut actuel
+        PageDiplome-->>Candidat: Affiche statut et timeline
+    end

@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Administrateur
+    participant PageLogin
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PageLogin: Saisit email et mot de passe
+    PageLogin->>Systeme: Soumet formulaire
+    Systeme->>BaseDonnées: Vérifie identifiants
+    BaseDonnées-->>Systeme: Utilisateur trouvé
+
+    alt Identifiants valides
+        Systeme->>Systeme: Vérifie statut compte
+        Systeme->>BaseDonnées: Met à jour dernière connexion
+        Systeme->>Systeme: Crée session
+        Systeme-->>PageLogin: Redirection vers dashboard
+        PageLogin-->>Administrateur: Affiche tableau de bord
+    else Identifiants invalides
+        Systeme-->>PageLogin: Erreur "Identifiants invalides"
+        PageLogin-->>Administrateur: Affiche message d'erreur
+    end

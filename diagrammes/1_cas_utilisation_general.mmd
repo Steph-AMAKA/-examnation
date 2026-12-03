@@ -1,0 +1,98 @@
+graph TB
+    %% Acteurs
+    Candidat[Candidat]
+    Administrateur[Administrateur]
+    AgentSaisie[Agent de Saisie]
+    Systeme((ExamNation System))
+
+    %% Cas d'utilisation Candidat
+    ConsulterResultats(Consulter Résultats)
+    VerifierResultat(Vérifier Authenticité)
+    DemanderDiplome(Demander Diplôme)
+    SuivreDossier(Suivre Dossier)
+    FaireReclamation(Faire Réclamation)
+    VoirStatistiques(Voir Statistiques Publiques)
+    SimulerMoyenne(Simuler Moyenne)
+    VoirPalmares(Voir Palmarès)
+    ChoisirMatiere(Choisir Matières Second Tour)
+    RecommandationOrientation(Obtenir Recommandations Orientation)
+
+    %% Cas d'utilisation Administrateur
+    AuthentifierAdmin(Authentifier)
+    CreerSession(Créer Session d'Examen)
+    ConfigurerSession(Configurer Session)
+    ImporterNotes(Importer Notes)
+    ValiderNotes(Valider Notes)
+    PublierSession(Publier Session)
+    TraiterReclamations(Traiter Réclamations)
+    TraiterDiplomes(Traiter Demandes Diplômes)
+    CreerUtilisateur(Créer Utilisateur)
+    ModifierRole(Modifier Rôle)
+    ResetPassword(Réinitialiser Mot de Passe)
+    DesactiverCompte(Désactiver Compte)
+    AffecterPresident(Affecter Président)
+    VoirStatsAdmin(Voir Statistiques Admin)
+    ConfigurerSysteme(Configurer Système)
+    VoirAudit(Voir Audit Logs)
+
+    %% Cas d'utilisation Agent de Saisie
+    AuthentifierAgent(Authentifier)
+    ChoisirSession(Choisir Session)
+    SaisirNotes(Saisir Notes)
+    ImporterFichier(Importer Fichier)
+    CorrigerLignes(Corriger Lignes Rejetées)
+    VerifierAperçu(Vérifier Aperçu)
+    ValiderResultats(Valider Résultats)
+    SignalerErreur(Signaler Erreur)
+    SeDeconnecter(Se Déconnecter)
+
+    %% Relations Candidat
+    Candidat --> ConsulterResultats
+    Candidat --> VerifierResultat
+    Candidat --> DemanderDiplome
+    Candidat --> SuivreDossier
+    Candidat --> FaireReclamation
+    Candidat --> VoirStatistiques
+    Candidat --> SimulerMoyenne
+    Candidat --> VoirPalmares
+    Candidat --> ChoisirMatiere
+    Candidat --> RecommandationOrientation
+
+    %% Relations Administrateur
+    Administrateur --> AuthentifierAdmin
+    Administrateur --> CreerSession
+    Administrateur --> ConfigurerSession
+    Administrateur --> ImporterNotes
+    Administrateur --> ValiderNotes
+    Administrateur --> PublierSession
+    Administrateur --> TraiterReclamations
+    Administrateur --> TraiterDiplomes
+    Administrateur --> CreerUtilisateur
+    Administrateur --> ModifierRole
+    Administrateur --> ResetPassword
+    Administrateur --> DesactiverCompte
+    Administrateur --> AffecterPresident
+    Administrateur --> VoirStatsAdmin
+    Administrateur --> ConfigurerSysteme
+    Administrateur --> VoirAudit
+
+    %% Relations Agent de Saisie
+    AgentSaisie --> AuthentifierAgent
+    AgentSaisie --> ChoisirSession
+    AgentSaisie --> SaisirNotes
+    AgentSaisie --> ImporterFichier
+    AgentSaisie --> CorrigerLignes
+    AgentSaisie --> VerifierAperçu
+    AgentSaisie --> ValiderResultats
+    AgentSaisie --> SignalerErreur
+    AgentSaisie --> SeDeconnecter
+
+    %% Relations d'extension et inclusion
+    ConsulterResultats -.-> VerifierResultat : <<extend>>
+    DemanderDiplome -.-> SuivreDossier : <<include>>
+    FaireReclamation -.-> SuivreDossier : <<include>>
+    ImporterNotes -.-> ValiderNotes : <<include>>
+    CreerSession -.-> ConfigurerSession : <<include>>
+    SaisirNotes -.-> ValiderResultats : <<include>>
+    ImporterFichier -.-> CorrigerLignes : <<include>>
+    VerifierAperçu -.-> ValiderResultats : <<include>>

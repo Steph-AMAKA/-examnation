@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor Administrateur
+    participant PagePublications
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PagePublications: Accède page publications
+    PagePublications->>BaseDonnees: Liste sessions à publier
+    BaseDonnees-->>PagePublications: Affiche liste
+    Administrateur->>PagePublications: Sélectionne session
+    PagePublications-->>Administrateur: Affiche détails session
+    Administrateur->>PagePublications: Clique "Publier"
+    PagePublications->>Systeme: Demande publication
+    Systeme->>BaseDonnees: Vérifie résultats validés
+    BaseDonnees-->>Systeme: Résultats validés
+
+    alt Résultats prêts
+        Systeme->>BaseDonnees: Met à jour statut session
+        Systeme->>BaseDonnees: Met à jour publication
+        Systeme->>Systeme: Génère codes vérification
+        Systeme->>Systeme: Envoie notifications
+        Systeme-->>PagePublications: Publication réussie
+        PagePublications-->>Administrateur: Confirmation
+    else Résultats non prêts
+        Systeme-->>PagePublications: Erreur "Résultats non validés"
+        PagePublications-->>Administrateur: Message d'erreur
+    end

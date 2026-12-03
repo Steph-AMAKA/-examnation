@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Candidat
+    participant PageConsultation
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageConsultation: Saisit matricule et sélectionne examen
+    PageConsultation->>Systeme: Demande de recherche (matricule, examen)
+    Systeme->>BaseDonnees: Recherche candidat
+    BaseDonnees-->>Systeme: Informations candidat
+    Systeme->>BaseDonnees: Recherche résultats
+    BaseDonnees-->>Systeme: Résultats avec notes
+    Systeme->>Systeme: Calcule moyenne et mention
+    Systeme->>Systeme: Génère code de vérification
+    Systeme-->>PageConsultation: Affiche résultats
+    PageConsultation-->>Candidat: Affiche résultats complets
+
+    alt Candidat veut télécharger PDF
+        Candidat->>PageConsultation: Clique sur "Télécharger PDF"
+        PageConsultation->>Systeme: Demande génération PDF
+        Systeme->>Systeme: Génère PDF
+        Systeme-->>PageConsultation: Fichier PDF
+        PageConsultation-->>Candidat: Télécharge PDF
+    end

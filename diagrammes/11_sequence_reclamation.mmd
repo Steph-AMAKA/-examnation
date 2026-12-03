@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Candidat
+    actor Administrateur
+    participant PageReclamation
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageReclamation: Soumet réclamation
+    PageReclamation->>Systeme: Enregistre réclamation
+    Systeme->>BaseDonnees: Crée réclamation
+    Systeme-->>PageReclamation: Confirmation
+    PageReclamation-->>Candidat: Code de suivi
+
+    par Administrateur traite
+        Administrateur->>PageReclamation: Accède liste réclamations
+        PageReclamation->>BaseDonnees: Liste réclamations en attente
+        BaseDonnees-->>PageReclamation: Affiche liste
+        Administrateur->>PageReclamation: Sélectionne réclamation
+        PageReclamation-->>Administrateur: Affiche détails
+        Administrateur->>PageReclamation: Rédige réponse
+        PageReclamation->>Systeme: Soumet réponse
+        Systeme->>BaseDonnees: Met à jour statut réclamation
+        Systeme->>Systeme: Envoie notification candidat
+        Systeme-->>PageReclamation: Confirmation
+    end

@@ -1,0 +1,65 @@
+graph TB
+    %% Acteur
+    Administrateur[Administrateur]
+
+    %% Cas d'utilisation
+    UC1(Authentifier)
+    UC2(Créer Session d'Examen)
+    UC3(Configurer Session)
+    UC4(Importer Notes)
+    UC5(Valider Notes)
+    UC6(Publier Session)
+    UC7(Traiter Réclamations)
+    UC8(Traiter Demandes Diplômes)
+    UC9(Créer Utilisateur)
+    UC10(Modifier Rôle)
+    UC11(Réinitialiser Mot de Passe)
+    UC12(Désactiver Compte)
+    UC13(Affecter Président)
+    UC14(Voir Statistiques Admin)
+    UC15(Configurer Système)
+    UC16(Voir Audit Logs)
+
+    %% Relations
+    Administrateur --> UC1
+    Administrateur --> UC2
+    Administrateur --> UC3
+    Administrateur --> UC4
+    Administrateur --> UC5
+    Administrateur --> UC6
+    Administrateur --> UC7
+    Administrateur --> UC8
+    Administrateur --> UC9
+    Administrateur --> UC10
+    Administrateur --> UC11
+    Administrateur --> UC12
+    Administrateur --> UC13
+    Administrateur --> UC14
+    Administrateur --> UC15
+    Administrateur --> UC16
+
+    %% Relations d'extension/inclusion
+    UC2 -.-> UC3 : <<include>>
+    UC4 -.-> UC5 : <<include>>
+    UC9 -.-> UC10 : <<extend>>
+    UC9 -.-> UC11 : <<extend>>
+    UC9 -.-> UC12 : <<extend>>
+
+    %% Sous-cas d'utilisation
+    UC2 --> UC2_1(Sélectionner Type Examen)
+    UC2 --> UC2_2(Définir Dates)
+    UC2 --> UC2_3(Définir Statut)
+    UC2 --> UC2_4(Confirmer Création)
+
+    UC3 --> UC3_1(Ajouter Matière)
+    UC3 --> UC3_2(Définir Coefficient)
+    UC3 --> UC3_3(Définir Moyenne Admission)
+
+    UC4 --> UC4_1(Uploader Fichier)
+    UC4 --> UC4_2(Valider Format)
+    UC4 --> UC4_3(Contrôler Données)
+
+    UC9 --> UC9_1(Saisir Informations)
+    UC9 --> UC9_2(Sélectionner Rôle)
+    UC9 --> UC9_3(Définir Mot de Passe)
+    UC9 --> UC9_4(Valider Création)

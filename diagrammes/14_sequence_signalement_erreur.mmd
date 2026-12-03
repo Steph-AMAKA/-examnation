@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor AgentSaisie
+    actor Administrateur
+    participant PageErreurs
+    participant Systeme
+    participant BaseDonnees
+
+    AgentSaisie->>PageErreurs: Remplit formulaire signalement
+    PageErreurs->>Systeme: Soumet signalement
+    Systeme->>BaseDonnees: Crée signalement
+    Systeme->>BaseDonnees: Enregistre audit log
+    Systeme->>Systeme: Notifie administrateur
+    Systeme-->>PageErreurs: Confirmation avec code
+    PageErreurs-->>AgentSaisie: Affiche confirmation
+
+    par Administrateur traite
+        Administrateur->>PageErreurs: Accède liste signalements
+        PageErreurs->>BaseDonnees: Liste signalements
+        BaseDonnees-->>PageErreurs: Affiche liste
+        Administrateur->>PageErreurs: Sélectionne signalement
+        PageErreurs-->>Administrateur: Affiche détails
+        Administrateur->>PageErreurs: Traite l'erreur
+        PageErreurs->>Systeme: Met à jour signalement
+        Systeme->>BaseDonnees: Enregistre modification
+        Systeme->>BaseDonnees: Enregistre audit log
+        Systeme-->>PageErreurs: Confirmation
+    end

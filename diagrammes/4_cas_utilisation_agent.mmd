@@ -1,0 +1,47 @@
+graph TB
+    %% Acteur
+    AgentSaisie[Agent de Saisie]
+
+    %% Cas d'utilisation
+    UC1(Authentifier)
+    UC2(Choisir Session)
+    UC3(Saisir Notes)
+    UC4(Importer Fichier)
+    UC5(Corriger Lignes Rejetées)
+    UC6(Vérifier Aperçu)
+    UC7(Valider Résultats)
+    UC8(Signaler Erreur)
+    UC9(Se Déconnecter)
+
+    %% Relations
+    AgentSaisie --> UC1
+    AgentSaisie --> UC2
+    AgentSaisie --> UC3
+    AgentSaisie --> UC4
+    AgentSaisie --> UC5
+    AgentSaisie --> UC6
+    AgentSaisie --> UC7
+    AgentSaisie --> UC8
+    AgentSaisie --> UC9
+
+    %% Relations d'extension/inclusion
+    UC3 -.-> UC7 : <<include>>
+    UC4 -.-> UC5 : <<include>>
+    UC6 -.-> UC7 : <<include>>
+
+    %% Sous-cas d'utilisation
+    UC3 --> UC3_1(Sélectionner Candidat)
+    UC3 --> UC3_2(Saisir Notes par Matière)
+    UC3 --> UC3_3(Enregistrer)
+
+    UC4 --> UC4_1(Uploader Fichier)
+    UC4 --> UC4_2(Voir Rapport Validation)
+    UC4 --> UC4_3(Valider Import)
+
+    UC5 --> UC5_1(Voir Erreurs)
+    UC5 --> UC5_2(Corriger Données)
+    UC5 --> UC5_3(Revalider)
+
+    UC6 --> UC6_1(Voir Statistiques)
+    UC6 --> UC6_2(Voir Aperçu Résultats)
+    UC6 --> UC6_3(Confirmer Validation)

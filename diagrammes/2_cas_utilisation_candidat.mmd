@@ -1,0 +1,47 @@
+graph TB
+    %% Acteur
+    Candidat[Candidat]
+
+    %% Cas d'utilisation
+    UC1(Consulter Résultats)
+    UC2(Vérifier Authenticité)
+    UC3(Demander Diplôme)
+    UC4(Suivre Dossier)
+    UC5(Faire Réclamation)
+    UC6(Voir Statistiques Publiques)
+    UC7(Simuler Moyenne)
+    UC8(Voir Palmarès)
+    UC9(Choisir Matières Second Tour)
+    UC10(Obtenir Recommandations Orientation)
+
+    %% Relations
+    Candidat --> UC1
+    Candidat --> UC2
+    Candidat --> UC3
+    Candidat --> UC4
+    Candidat --> UC5
+    Candidat --> UC6
+    Candidat --> UC7
+    Candidat --> UC8
+    Candidat --> UC9
+    Candidat --> UC10
+
+    %% Relations d'extension/inclusion
+    UC1 -.-> UC2 : <<extend>>
+    UC3 -.-> UC4 : <<include>>
+    UC5 -.-> UC4 : <<include>>
+
+    %% Sous-cas d'utilisation
+    UC1 --> UC1_1(Saisir Matricule)
+    UC1 --> UC1_2(Sélectionner Examen)
+    UC1 --> UC1_3(Afficher Résultat)
+    UC1 --> UC1_4(Télécharger PDF)
+
+    UC3 --> UC3_1(Sélectionner Examen)
+    UC3 --> UC3_2(Uploader Documents)
+    UC3 --> UC3_3(Informations Livraison)
+    UC3 --> UC3_4(Confirmer Demande)
+
+    UC5 --> UC5_1(Sélectionner Type)
+    UC5 --> UC5_2(Décrire Problème)
+    UC5 --> UC5_3(Soumettre Réclamation)

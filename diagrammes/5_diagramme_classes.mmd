@@ -1,0 +1,197 @@
+classDiagram
+    %% Entité User
+    class User {
+        -id: Long
+        -email: String
+        -password: String
+        -nom: String
+        -prenom: String
+        -role: Role
+        -status: String
+        -lastLogin: DateTime
+        +modifierRole(role: Role): void
+        +resetPassword(): void
+        +activer(): void
+        +desactiver(): void
+    }
+
+    %% Enum Role
+    class Role {
+        <<enumeration>>
+        SUPER_ADMIN
+        ADMIN_REGIONAL
+        OPERATEUR_SAISIE
+        AUDITEUR
+    }
+
+    %% Entité Exam
+    class Exam {
+        -id: Long
+        -type: String
+        -sessionType: String
+        -year: Integer
+        -startDate: Date
+        -endDate: Date
+        -status: String
+        +activer(): void
+        +desactiver(): void
+        +publier(): void
+    }
+
+    %% Entité Matiere
+    class Matiere {
+        -id: Long
+        -nom: String
+        -coefficient: Integer
+        -ordre: Integer
+        +modifierCoefficient(coef: Integer): void
+    }
+
+    %% Entité Candidat
+    class Candidat {
+        -id: Long
+        -matricule: String
+        -nom: String
+        -prenom: String
+        -dateNaissance: Date
+        -sexe: String
+        -centre: String
+        +getResultats(): List~Result~
+    }
+
+    %% Entité Result
+    class Result {
+        -id: Long
+        -decision: String
+        -mention: String
+        -moyenne: Float
+        -rang: Integer
+        -codeVerification: String
+        +calculerMoyenne(): Float
+        +determinerMention(): String
+        +determinerDecision(): String
+        +verifier(code: String): Boolean
+    }
+
+    %% Entité Note
+    class Note {
+        -id: Long
+        -valeur: Float
+        +calculerNotePonderee(): Float
+    }
+
+    %% Entité Centre
+    class Centre {
+        -id: Long
+        -numero: String
+        -nom: String
+        -localisation: String
+        -region: String
+        -typeExamen: String
+        -capacite: Integer
+        +ajouter(): void
+        +modifier(): void
+        +supprimer(): void
+    }
+
+    %% Entité President
+    class President {
+        -id: Long
+        -nom: String
+        -prenom: String
+        -telephone: String
+        -email: String
+        -grade: String
+        -region: String
+        -statut: String
+    }
+
+    %% Entité Affectation
+    class Affectation {
+        -id: Long
+        -dateDebut: Date
+        -dateFin: Date
+        +affecter(): void
+    }
+
+    %% Entité Publication
+    class Publication {
+        -id: Long
+        -datePublication: DateTime
+        -statut: String
+        -candidatsCount: Integer
+        +programmer(date: DateTime): void
+        +publier(): void
+        +bloquer(): void
+    }
+
+    %% Entité DemandeDiplome
+    class DemandeDiplome {
+        -id: Long
+        -dateDemande: Date
+        -statut: String
+        -adresseLivraison: String
+        -codeSuivi: String
+        +modifierStatut(statut: String): void
+        +suivre(): Statut
+    }
+
+    %% Entité Reclamation
+    class Reclamation {
+        -id: Long
+        -type: String
+        -motif: String
+        -description: String
+        -statut: String
+        -date: Date
+        +repondre(reponse: String): void
+        +traiter(): void
+    }
+
+    %% Entité ResultImport
+    class ResultImport {
+        -id: Long
+        -nomFichier: String
+        -dateImport: Date
+        -statut: String
+        -totalLignes: Integer
+        -lignesValides: Integer
+        -lignesErreurs: Integer
+        +valider(): void
+        +genererRapport(): Rapport
+    }
+
+    %% Entité AuditLog
+    class AuditLog {
+        -id: Long
+        -date: DateTime
+        -utilisateur: User
+        -action: String
+        -entite: String
+        -details: String
+        +loguer(): void
+    }
+
+    %% Relations
+    User "1" -- "*" Exam : gère
+    User "1" -- "*" Reclamation : traite
+    User "1" -- "*" DemandeDiplome : traite
+    User "1" -- "*" AuditLog : effectue
+
+    Exam "1" -- "*" Matiere : contient
+    Exam "1" -- "*" Result : a
+    Exam "1" -- "*" Publication : a
+
+    Matiere "1" -- "*" Note : concerne
+
+    Candidat "1" -- "*" Result : possède
+    Result "1" -- "*" Note : a
+
+    Centre "1" -- "*" Result : héberge
+    Centre "1" -- "*" Affectation : a
+
+    President "1" -- "*" Affectation : a
+
+    Reclamation "1" -- "1" Result : concerne
+    DemandeDiplome "1" -- "1" Result : concerne
+    ResultImport "1" -- "1" Exam : importe

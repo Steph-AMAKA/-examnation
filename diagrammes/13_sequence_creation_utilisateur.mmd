@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Administrateur
+    participant PageUtilisateurs
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PageUtilisateurs: Clique "Nouvel Utilisateur"
+    PageUtilisateurs-->>Administrateur: Affiche formulaire
+    Administrateur->>PageUtilisateurs: Remplit formulaire (nom, email, rôle, mot de passe)
+    PageUtilisateurs->>Systeme: Soumet création
+    Systeme->>Systeme: Valide données
+    Systeme->>BaseDonnees: Vérifie email unique
+    BaseDonnees-->>Systeme: Email unique
+
+    alt Validation réussie
+        Systeme->>Systeme: Hash mot de passe
+        Systeme->>BaseDonnées: Crée utilisateur
+        Systeme->>BaseDonnées: Enregistre audit log
+        Systeme-->>PageUtilisateurs: Confirmation création
+        PageUtilisateurs-->>Administrateur: Affiche utilisateur dans liste
+    else Validation échoue
+        Systeme-->>PageUtilisateurs: Erreur validation
+        PageUtilisateurs-->>Administrateur: Affiche message d'erreur
+    end

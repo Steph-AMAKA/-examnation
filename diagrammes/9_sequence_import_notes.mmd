@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor AgentSaisie
+    participant PageImport
+    participant Systeme
+    participant BaseDonnees
+
+    AgentSaisie->>PageImport: Sélectionne session et fichier
+    PageImport->>Systeme: Upload fichier
+    Systeme->>Systeme: Valide format fichier
+    Systeme->>Systeme: Parse fichier
+    Systeme->>BaseDonnees: Vérifie candidats
+    BaseDonnees-->>Systeme: Candidats valides
+    Systeme->>Systeme: Valide notes (0-20)
+    Systeme->>Systeme: Génère rapport validation
+    Systeme-->>PageImport: Affiche rapport
+
+    alt Erreurs détectées
+        AgentSaisie->>PageImport: Clique "Corriger lignes"
+        PageSessions-->>AgentSaisie: Affiche formulaire correction
+        AgentSaisie->>PageSessions: Corrige données
+        PageSessions->>Systeme: Soumet corrections
+        Systeme->>BaseDonnees: Met à jour notes
+        Systeme-->>PageSessions: Confirmation
+    end
+
+    AgentSaisie->>PageImport: Clique "Valider import"
+    PageImport->>Systeme: Demande validation finale
+    Systeme->>BaseDonnees: Enregistre notes
+    Systeme-->>PageImport: Import validé
+    PageImport-->>AgentSaisie: Confirmation

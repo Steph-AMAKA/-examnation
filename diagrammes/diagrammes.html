@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrammes UML - ExamNation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .diagram-container {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .diagram-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .mermaid {
+            text-align: center;
+        }
+        .instruction {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; color: #1e5091;">Diagrammes UML - ExamNation</h1>
+    
+    <div class="instruction">
+        <strong>Instructions pour capturer en JPG :</strong>
+        <ul>
+            <li>Ouvrez ce fichier dans votre navigateur</li>
+            <li>Faites un clic droit sur un diagramme</li>
+            <li>Sélectionnez "Capturer l'écran" ou utilisez un outil de capture d'écran</li>
+            <li>Enregistrez l'image en JPG</li>
+        </ul>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">1. Diagramme de Cas d'Utilisation General</div>
+        <div class="mermaid">
+graph TB
+    Candidat["Candidat"]
+    Administrateur["Administrateur"]
+    AgentSaisie["Agent de Saisie"]
+    Systeme(("ExamNation System"))
+
+    UC1["Consulter Resultats"]
+    UC2["Verifier Authenticite"]
+    UC3["Demander Diplome"]
+    UC4["Suivre Dossier"]
+    UC5["Faire Reclamation"]
+    UC6["Voir Statistiques"]
+    UC7["Simuler Moyenne"]
+    UC8["Voir Palmares"]
+    UC9["Choisir Matieres"]
+    UC10["Recommandations Orientation"]
+
+    UC11["Authentifier"]
+    UC12["Creer Session"]
+    UC13["Configurer Session"]
+    UC14["Importer Notes"]
+    UC15["Valider Notes"]
+    UC16["Publier Session"]
+    UC17["Traiter Reclamations"]
+    UC18["Traiter Diplomes"]
+    UC19["Creer Utilisateur"]
+    UC20["Modifier Role"]
+    UC21["Reset Password"]
+    UC22["Desactiver Compte"]
+    UC23["Affecter President"]
+    UC24["Voir Stats Admin"]
+    UC25["Configurer Systeme"]
+    UC26["Voir Audit"]
+
+    UC27["Authentifier Agent"]
+    UC28["Choisir Session"]
+    UC29["Saisir Notes"]
+    UC30["Importer Fichier"]
+    UC31("Corriger Lignes")
+    UC32["Verifier Apercu"]
+    UC33["Valider Resultats"]
+    UC34["Signaler Erreur"]
+    UC35["Se Deconnecter"]
+
+    Candidat --> UC1
+    Candidat --> UC2
+    Candidat --> UC3
+    Candidat --> UC4
+    Candidat --> UC5
+    Candidat --> UC6
+    Candidat --> UC7
+    Candidat --> UC8
+    Candidat --> UC9
+    Candidat --> UC10
+
+    Administrateur --> UC11
+    Administrateur --> UC12
+    Administrateur --> UC13
+    Administrateur --> UC14
+    Administrateur --> UC15
+    Administrateur --> UC16
+    Administrateur --> UC17
+    Administrateur --> UC18
+    Administrateur --> UC19
+    Administrateur --> UC20
+    Administrateur --> UC21
+    Administrateur --> UC22
+    Administrateur --> UC23
+    Administrateur --> UC24
+    Administrateur --> UC25
+    Administrateur --> UC26
+
+    AgentSaisie --> UC27
+    AgentSaisie --> UC28
+    AgentSaisie --> UC29
+    AgentSaisie --> UC30
+    AgentSaisie --> UC31
+    AgentSaisie --> UC32
+    AgentSaisie --> UC33
+    AgentSaisie --> UC34
+    AgentSaisie --> UC35
+
+    UC1 -.-> UC2
+    UC3 -.-> UC4
+    UC5 -.-> UC4
+    UC14 -.-> UC15
+    UC12 -.-> UC13
+    UC29 -.-> UC33
+    UC30 -.-> UC31
+    UC32 -.-> UC33
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">2. Diagramme de Cas d'Utilisation - Candidat</div>
+        <div class="mermaid">
+graph TB
+    Candidat["Candidat"]
+
+    UC1["Consulter Resultats"]
+    UC2["Verifier Authenticite"]
+    UC3["Demander Diplome"]
+    UC4["Suivre Dossier"]
+    UC5["Faire Reclamation"]
+    UC6["Voir Statistiques"]
+    UC7["Simuler Moyenne"]
+    UC8["Voir Palmares"]
+    UC9["Choisir Matieres"]
+    UC10["Recommandations Orientation"]
+
+    Candidat --> UC1
+    Candidat --> UC2
+    Candidat --> UC3
+    Candidat --> UC4
+    Candidat --> UC5
+    Candidat --> UC6
+    Candidat --> UC7
+    Candidat --> UC8
+    Candidat --> UC9
+    Candidat --> UC10
+
+    UC1 -.-> UC2
+    UC3 -.-> UC4
+    UC5 -.-> UC4
+
+    UC1 --> UC1_1["Saisir Matricule"]
+    UC1 --> UC1_2["Selectionner Examen"]
+    UC1 --> UC1_3["Afficher Resultat"]
+    UC1 --> UC1_4["Telecharger PDF"]
+
+    UC3 --> UC3_1["Selectionner Examen"]
+    UC3 --> UC3_2["Uploader Documents"]
+    UC3 --> UC3_3["Informations Livraison"]
+    UC3 --> UC3_4["Confirmer Demande"]
+
+    UC5 --> UC5_1["Selectionner Type"]
+    UC5 --> UC5_2["Decrire Probleme"]
+    UC5 --> UC5_3["Soumettre Reclamation"]
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">3. Diagramme de Cas d'Utilisation - Administrateur</div>
+        <div class="mermaid">
+graph TB
+    Administrateur["Administrateur"]
+
+    UC1["Authentifier"]
+    UC2["Creer Session"]
+    UC3["Configurer Session"]
+    UC4["Importer Notes"]
+    UC5["Valider Notes"]
+    UC6["Publier Session"]
+    UC7["Traiter Reclamations"]
+    UC8["Traiter Diplomes"]
+    UC9["Creer Utilisateur"]
+    UC10["Modifier Role"]
+    UC11["Reset Password"]
+    UC12["Desactiver Compte"]
+    UC13["Affecter President"]
+    UC14["Voir Stats Admin"]
+    UC15["Configurer Systeme"]
+    UC16["Voir Audit"]
+
+    Administrateur --> UC1
+    Administrateur --> UC2
+    Administrateur --> UC3
+    Administrateur --> UC4
+    Administrateur --> UC5
+    Administrateur --> UC6
+    Administrateur --> UC7
+    Administrateur --> UC8
+    Administrateur --> UC9
+    Administrateur --> UC10
+    Administrateur --> UC11
+    Administrateur --> UC12
+    Administrateur --> UC13
+    Administrateur --> UC14
+    Administrateur --> UC15
+    Administrateur --> UC16
+
+    UC2 -.-> UC3
+    UC4 -.-> UC5
+    UC9 -.-> UC10
+    UC9 -.-> UC11
+    UC9 -.-> UC12
+
+    UC2 --> UC2_1["Selectionner Type"]
+    UC2 --> UC2_2["Definir Dates"]
+    UC2 --> UC2_3["Definir Statut"]
+    UC2 --> UC2_4["Confirmer Creation"]
+
+    UC3 --> UC3_1["Ajouter Matiere"]
+    UC3 --> UC3_2["Definir Coefficient"]
+    UC3 --> UC3_3["Definir Moyenne"]
+
+    UC4 --> UC4_1["Uploader Fichier"]
+    UC4 --> UC4_2["Valider Format"]
+    UC4 --> UC4_3["Controler Donnees"]
+
+    UC9 --> UC9_1["Saisir Informations"]
+    UC9 --> UC9_2["Selectionner Role"]
+    UC9 --> UC9_3["Definir Password"]
+    UC9 --> UC9_4["Valider Creation"]
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">4. Diagramme de Cas d'Utilisation - Agent de Saisie</div>
+        <div class="mermaid">
+graph TB
+    AgentSaisie["Agent de Saisie"]
+
+    UC1["Authentifier"]
+    UC2["Choisir Session"]
+    UC3["Saisir Notes"]
+    UC4["Importer Fichier"]
+    UC5["Corriger Lignes"]
+    UC6["Verifier Apercu"]
+    UC7["Valider Resultats"]
+    UC8["Signaler Erreur"]
+    UC9["Se Deconnecter"]
+
+    AgentSaisie --> UC1
+    AgentSaisie --> UC2
+    AgentSaisie --> UC3
+    AgentSaisie --> UC4
+    AgentSaisie --> UC5
+    AgentSaisie --> UC6
+    AgentSaisie --> UC7
+    AgentSaisie --> UC8
+    AgentSaisie --> UC9
+
+    UC3 -.-> UC7
+    UC4 -.-> UC5
+    UC6 -.-> UC7
+
+    UC3 --> UC3_1["Selectionner Candidat"]
+    UC3 --> UC3_2["Saisir Notes"]
+    UC3 --> UC3_3["Enregistrer"]
+
+    UC4 --> UC4_1["Uploader Fichier"]
+    UC4 --> UC4_2["Voir Rapport"]
+    UC4 --> UC4_3["Valider Import"]
+
+    UC5 --> UC5_1["Voir Erreurs"]
+    UC5 --> UC5_2("Corriger Donnees")
+    UC5 --> UC5_3["Revalider"]
+
+    UC6 --> UC6_1["Voir Statistiques"]
+    UC6 --> UC6_2["Voir Apercu"]
+    UC6 --> UC6_3["Confirmer Validation"]
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">5. Diagramme de Classes</div>
+        <div class="mermaid">
+classDiagram
+    class User {
+        -id: Long
+        -email: String
+        -password: String
+        -nom: String
+        -prenom: String
+        -role: Role
+        -status: String
+        -lastLogin: DateTime
+        +modifierRole()
+        +resetPassword()
+        +activer()
+        +desactiver()
+    }
+
+    class Role {
+        <<enumeration>>
+        SUPER_ADMIN
+        ADMIN_REGIONAL
+        OPERATEUR_SAISIE
+        AUDITEUR
+    }
+
+    class Exam {
+        -id: Long
+        -type: String
+        -sessionType: String
+        -year: Integer
+        -startDate: Date
+        -endDate: Date
+        -status: String
+        +activer()
+        +desactiver()
+        +publier()
+    }
+
+    class Matiere {
+        -id: Long
+        -nom: String
+        -coefficient: Integer
+        -ordre: Integer
+        +modifierCoefficient()
+    }
+
+    class Candidat {
+        -id: Long
+        -matricule: String
+        -nom: String
+        -prenom: String
+        -dateNaissance: Date
+        -sexe: String
+        -centre: String
+        +getResultats()
+    }
+
+    class Result {
+        -id: Long
+        -decision: String
+        -mention: String
+        -moyenne: Float
+        -rang: Integer
+        -codeVerification: String
+        +calculerMoyenne()
+        +determinerMention()
+        +determinerDecision()
+        +verifier()
+    }
+
+    class Note {
+        -id: Long
+        -valeur: Float
+        +calculerNotePonderee()
+    }
+
+    class Centre {
+        -id: Long
+        -numero: String
+        -nom: String
+        -localisation: String
+        -region: String
+        -typeExamen: String
+        -capacite: Integer
+        +ajouter()
+        +modifier()
+        +supprimer()
+    }
+
+    class President {
+        -id: Long
+        -nom: String
+        -prenom: String
+        -telephone: String
+        -email: String
+        -grade: String
+        -region: String
+        -statut: String
+    }
+
+    class Affectation {
+        -id: Long
+        -dateDebut: Date
+        -dateFin: Date
+        +affecter()
+    }
+
+    class Publication {
+        -id: Long
+        -datePublication: DateTime
+        -statut: String
+        -candidatsCount: Integer
+        +programmer()
+        +publier()
+        +bloquer()
+    }
+
+    class DemandeDiplome {
+        -id: Long
+        -dateDemande: Date
+        -statut: String
+        -adresseLivraison: String
+        -codeSuivi: String
+        +modifierStatut()
+        +suivre()
+    }
+
+    class Reclamation {
+        -id: Long
+        -type: String
+        -motif: String
+        -description: String
+        -statut: String
+        -date: Date
+        +repondre()
+        +traiter()
+    }
+
+    class ResultImport {
+        -id: Long
+        -nomFichier: String
+        -dateImport: Date
+        -statut: String
+        -totalLignes: Integer
+        -lignesValides: Integer
+        -lignesErreurs: Integer
+        +valider()
+        +genererRapport()
+    }
+
+    class AuditLog {
+        -id: Long
+        -date: DateTime
+        -utilisateur: User
+        -action: String
+        -entite: String
+        -details: String
+        +loguer()
+    }
+
+    User "1" -- "*" Exam
+    User "1" -- "*" Reclamation
+    User "1" -- "*" DemandeDiplome
+    User "1" -- "*" AuditLog
+
+    Exam "1" -- "*" Matiere
+    Exam "1" -- "*" Result
+    Exam "1" -- "*" Publication
+
+    Matiere "1" -- "*" Note
+
+    Candidat "1" -- "*" Result
+    Result "1" -- "*" Note
+
+    Centre "1" -- "*" Result
+    Centre "1" -- "*" Affectation
+
+    President "1" -- "*" Affectation
+
+    Reclamation "1" -- "1" Result
+    DemandeDiplome "1" -- "1" Result
+    ResultImport "1" -- "1" Exam
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">6. Diagramme de Sequence - Consultation des Resultats</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Candidat
+    participant PageConsultation
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageConsultation: Saisit matricule
+    PageConsultation->>Systeme: Demande recherche
+    Systeme->>BaseDonnees: Recherche candidat
+    BaseDonnees-->>Systeme: Informations
+    Systeme->>BaseDonnees: Recherche resultats
+    BaseDonnees-->>Systeme: Resultats
+    Systeme->>Systeme: Calcule moyenne
+    Systeme->>Systeme: Genere code
+    Systeme-->>PageConsultation: Affiche resultats
+    PageConsultation-->>Candidat: Affiche resultats
+
+    alt PDF
+        Candidat->>PageConsultation: Clique PDF
+        PageConsultation->>Systeme: Demande PDF
+        Systeme->>Systeme: Genere PDF
+        Systeme-->>PageConsultation: Fichier PDF
+        PageConsultation-->>Candidat: Telecharge PDF
+    end
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">7. Diagramme de Sequence - Authentification Admin</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Administrateur
+    participant PageLogin
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PageLogin: Saisit email
+    PageLogin->>Systeme: Soumet formulaire
+    Systeme->>BaseDonnees: Verifie identifiants
+    BaseDonnees-->>Systeme: Utilisateur
+
+    alt Valide
+        Systeme->>Systeme: Verifie statut
+        Systeme->>BaseDonnees: MAJ connexion
+        Systeme->>Systeme: Cree session
+        Systeme-->>PageLogin: Redirection
+        PageLogin-->>Administrateur: Dashboard
+    else Invalide
+        Systeme-->>PageLogin: Erreur
+        PageLogin-->>Administrateur: Message erreur
+    end
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">8. Diagramme de Sequence - Creation de Session</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Administrateur
+    participant PageSessions
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PageSessions: Clique Nouvelle
+    PageSessions-->>Administrateur: Formulaire
+    Administrateur->>PageSessions: Remplit formulaire
+    PageSessions->>Systeme: Soumet creation
+    Systeme->>BaseDonnees: Verifie unicite
+    BaseDonnees-->>Systeme: Unique
+
+    alt OK
+        Systeme->>BaseDonnees: Cree session
+        Systeme->>BaseDonnees: Cree matieres
+        Systeme-->>PageSessions: Confirmation
+        PageSessions-->>Administrateur: Affiche session
+    else Erreur
+        Systeme-->>PageSessions: Erreur
+        PageSessions-->>Administrateur: Message erreur
+    end
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">9. Diagramme de Sequence - Import de Notes</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor AgentSaisie
+    participant PageImport
+    participant Systeme
+    participant BaseDonnees
+
+    AgentSaisie->>PageImport: Selectionne fichier
+    PageImport->>Systeme: Upload
+    Systeme->>Systeme: Valide format
+    Systeme->>Systeme: Parse fichier
+    Systeme->>BaseDonnees: Verifie candidats
+    BaseDonnees-->>Systeme: Candidats
+    Systeme->>Systeme: Valide notes
+    Systeme->>Systeme: Genere rapport
+    Systeme-->>PageImport: Affiche rapport
+
+    alt Erreurs
+        AgentSaisie->>PageImport: Corriger lignes
+        PageSessions-->>AgentSaisie: Formulaire
+        AgentSaisie->>PageSessions: Corrige
+        PageSessions->>Systeme: Soumet
+        Systeme->>BaseDonnees: MAJ notes
+        Systeme-->>PageSessions: OK
+    end
+
+    AgentSaisie->>PageImport: Valider
+    PageImport->>Systeme: Validation finale
+    Systeme->>BaseDonnees: Enregistre
+    Systeme-->>PageImport: OK
+    PageImport-->>AgentSaisie: Confirmation
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">10. Diagramme de Sequence - Demande de Diplome</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Candidat
+    participant PageDiplome
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageDiplome: Accede page
+    PageDiplome-->>Candidat: Formulaire
+    Candidat->>PageDiplome: Remplit formulaire
+    PageDiplome->>Systeme: Soumet demande
+    Systeme->>BaseDonnees: Verifie admis
+    BaseDonnees-->>Systeme: Admis
+    Systeme->>BaseDonnees: Cree demande
+    Systeme->>Systeme: Genere code
+    Systeme-->>PageDiplome: Confirmation
+    PageDiplome-->>Candidat: Code de suivi
+
+    Candidat->>PageDiplome: Saisit code
+    PageDiplome->>BaseDonnees: Recherche
+    BaseDonnees-->>PageDiplome: Statut
+    PageDiplome-->>Candidat: Affiche statut
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">11. Diagramme de Sequence - Traitement Reclamation</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Candidat
+    actor Administrateur
+    participant PageReclamation
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageReclamation: Soumet
+    PageReclamation->>Systeme: Enregistre
+    Systeme->>BaseDonnees: Cree
+    Systeme-->>PageReclamation: OK
+    PageReclamation-->>Candidat: Code
+
+    Administrateur->>PageReclamation: Accede liste
+    PageReclamation->>BaseDonnees: Liste
+    BaseDonnees-->>PageReclamation: Affiche
+    Administrateur->>PageReclamation: Selectionne
+    PageReclamation-->>Administrateur: Details
+    Administrateur->>PageReclamation: Repond
+    PageReclamation->>Systeme: Soumet
+    Systeme->>BaseDonnees: MAJ statut
+    Systeme->>Systeme: Notification
+    Systeme-->>PageReclamation: OK
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">12. Diagramme de Sequence - Publication de Session</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Administrateur
+    participant PagePublications
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PagePublications: Accede page
+    PagePublications->>BaseDonnees: Liste
+    BaseDonnees-->>PagePublications: Affiche
+    Administrateur->>PagePublications: Selectionne
+    PagePublications-->>Administrateur: Details
+    Administrateur->>PagePublications: Publier
+    PagePublications->>Systeme: Demande
+    Systeme->>BaseDonnees: Verifie
+    BaseDonnees-->>Systeme: Valides
+
+    alt OK
+        Systeme->>BaseDonnees: MAJ statut
+        Systeme->>BaseDonnees: MAJ publication
+        Systeme->>Systeme: Genere codes
+        Systeme->>Systeme: Notifications
+        Systeme-->>PagePublications: OK
+        PagePublications-->>Administrateur: Confirmation
+    else Erreur
+        Systeme-->>PagePublications: Erreur
+        PagePublications-->>Administrateur: Message
+    end
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">13. Diagramme de Sequence - Creation Utilisateur</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Administrateur
+    participant PageUtilisateurs
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PageUtilisateurs: Nouvel
+    PageUtilisateurs-->>Administrateur: Formulaire
+    Administrateur->>PageUtilisateurs: Remplit
+    PageUtilisateurs->>Systeme: Soumet
+    Systeme->>Systeme: Valide
+    Systeme->>BaseDonnees: Verifie email
+    BaseDonnees-->>Systeme: Unique
+
+    alt OK
+        Systeme->>Systeme: Hash password
+        Systeme->>BaseDonnees: Cree
+        Systeme->>BaseDonnees: Audit
+        Systeme-->>PageUtilisateurs: OK
+        PageUtilisateurs-->>Administrateur: Affiche
+    else Erreur
+        Systeme-->>PageUtilisateurs: Erreur
+        PageUtilisateurs-->>Administrateur: Message
+    end
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">14. Diagramme de Sequence - Signalement Erreur</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor AgentSaisie
+    actor Administrateur
+    participant PageErreurs
+    participant Systeme
+    participant BaseDonnees
+
+    AgentSaisie->>PageErreurs: Remplit
+    PageErreurs->>Systeme: Soumet
+    Systeme->>BaseDonnees: Cree
+    Systeme->>BaseDonnees: Audit
+    Systeme->>Systeme: Notifie
+    Systeme-->>PageErreurs: OK
+    PageErreurs-->>AgentSaisie: Confirmation
+
+    Administrateur->>PageErreurs: Accede
+    PageErreurs->>BaseDonnees: Liste
+    BaseDonnees-->>PageErreurs: Affiche
+    Administrateur->>PageErreurs: Selectionne
+    PageErreurs-->>Administrateur: Details
+    Administrateur->>PageErreurs: Traite
+    PageErreurs->>Systeme: MAJ
+    Systeme->>BaseDonnees: Enregistre
+    Systeme->>BaseDonnees: Audit
+    Systeme-->>PageErreurs: OK
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">15. Diagramme de Sequence - Saisie Notes</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor AgentSaisie
+    participant PageSaisie
+    participant Systeme
+    participant BaseDonnees
+
+    AgentSaisie->>PageSaisie: Selectionne session
+    PageSaisie->>BaseDonnees: Recupere
+    BaseDonnees-->>PageSaisie: Affiche tableau
+    AgentSaisie->>PageSaisie: Saisit notes
+    PageSaisie->>Systeme: Soumet
+    Systeme->>Systeme: Valide
+    Systeme->>Systeme: Calcule
+    Systeme->>Systeme: Determine
+    Systeme-->>PageSaisie: Affiche
+
+    AgentSaisie->>PageSaisie: Enregistrer
+    PageSaisie->>Systeme: Demande
+    Systeme->>BaseDonnees: Enregistre
+    Systeme->>BaseDonnees: MAJ resultat
+    Systeme-->>PageSaisie: OK
+    PageSaisie-->>AgentSaisie: Enregistre
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="diagram-title">16. Diagramme de Sequence - Verification Authenticite</div>
+        <div class="mermaid">
+sequenceDiagram
+    actor Candidat
+    participant PageVerification
+    participant Systeme
+    participant BaseDonnees
+
+    Candidat->>PageVerification: Saisit code
+    PageVerification->>Systeme: Demande
+    Systeme->>BaseDonnees: Recherche
+    BaseDonnees-->>Systeme: Resultat
+
+    alt Valide
+        Systeme->>Systeme: Verifie
+        Systeme-->>PageVerification: Authentique
+        PageVerification-->>Candidat: Affiche
+    else Invalide
+        Systeme-->>PageVerification: Non authentique
+        PageVerification-->>Candidat: Erreur
+    end
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+        });
+    </script>
+</body>
+</html>

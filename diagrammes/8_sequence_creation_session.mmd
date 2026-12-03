@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Administrateur
+    participant PageSessions
+    participant Systeme
+    participant BaseDonnees
+
+    Administrateur->>PageSessions: Clique "Nouvelle Session"
+    PageSessions-->>Administrateur: Affiche formulaire
+    Administrateur->>PageSessions: Remplit formulaire (examen, dates, statut)
+    PageSessions->>Systeme: Soumet création session
+    Systeme->>BaseDonnées: Vérifie unicité session
+    BaseDonnées-->>Systeme: Session unique
+
+    alt Validation réussie
+        Systeme->>BaseDonnées: Crée session
+        Systeme->>BaseDonnées: Crée matières par défaut
+        Systeme-->>PageSessions: Confirmation création
+        PageSessions-->>Administrateur: Affiche session dans liste
+    else Validation échoue
+        Systeme-->>PageSessions: Erreur "Session existe déjà"
+        PageSessions-->>Administrateur: Affiche message d'erreur
+    end
