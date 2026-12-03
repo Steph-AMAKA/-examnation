@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+// import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
 
 export async function POST(request: NextRequest) {
@@ -14,6 +14,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Temporarily disabled for deployment
+    return NextResponse.json({
+      error: 'Base de données temporairement désactivée pour le déploiement',
+      status: 503
+    })
+
+    /*
     const user = await prisma.user.findUnique({
       where: { email },
     })
@@ -66,6 +73,7 @@ export async function POST(request: NextRequest) {
       user: userWithoutPassword,
       message: 'Connexion réussie',
     })
+    */
   } catch (error) {
     console.error('Erreur de connexion:', error)
     return NextResponse.json(
