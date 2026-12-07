@@ -16,6 +16,10 @@ export default function CandidatDashboardPage() {
     serie: "A",
   })
 
+  const [searchMatricule, setSearchMatricule] = useState("")
+  const [searchResult, setSearchResult] = useState<any>(null)
+  const [searchError, setSearchError] = useState("")
+
   const mockResults = [
     {
       id: 1,
@@ -61,6 +65,52 @@ export default function CandidatDashboardPage() {
       dateDemande: "18/07/2025",
     },
   ]
+
+  const handleSearchByMatricule = () => {
+    if (!searchMatricule.trim()) {
+      setSearchError("Veuillez entrer un matricule")
+      setSearchResult(null)
+      return
+    }
+
+    // Simulation de recherche par matricule
+    if (searchMatricule === "2025-BAC-A-001") {
+      setSearchResult({
+        matricule: "2025-BAC-A-001",
+        nom: "RAKOTOARISOA",
+        prenom: "Jean",
+        serie: "A",
+        centre: "Lycée Technique",
+        examen: "BAC",
+        session: "2025",
+        moyenne: 14.5,
+        mention: "Bien",
+        decision: "Admis",
+        rang: 15,
+        datePublication: "15/07/2025",
+      })
+      setSearchError("")
+    } else if (searchMatricule === "2025-BAC-A-002") {
+      setSearchResult({
+        matricule: "2025-BAC-A-002",
+        nom: "ANDRIANAIVO",
+        prenom: "Marie",
+        serie: "A",
+        centre: "Lycée Boganda",
+        examen: "BAC",
+        session: "2025",
+        moyenne: 16.5,
+        mention: "Très Bien",
+        decision: "Admis",
+        rang: 5,
+        datePublication: "15/07/2025",
+      })
+      setSearchError("")
+    } else {
+      setSearchResult(null)
+      setSearchError("Aucun résultat trouvé pour ce matricule")
+    }
+  }
 
   return (
     <div className="px-6 py-8">
@@ -129,6 +179,94 @@ export default function CandidatDashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Consulter Résultats par Matricule */}
+      <Card className="mb-6 border-border bg-card">
+        <CardHeader className="border-b border-border px-6 py-4">
+          <CardTitle className="text-base">Consulter Résultats par Matricule</CardTitle>
+        </CardHeader>
+        <CardContent className="p-6">
+          <div className="flex gap-3 mb-4">
+            <Input
+              placeholder="Entrez le matricule (ex: 2025-BAC-A-001)"
+              value={searchMatricule}
+              onChange={(e) => setSearchMatricule(e.target.value)}
+              className="flex-1 bg-background"
+            />
+            <button
+              onClick={handleSearchByMatricule}
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+            >
+              Rechercher
+            </button>
+          </div>
+
+          {searchError && (
+            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-md text-destructive text-sm">
+              {searchError}
+            </div>
+          )}
+
+          {searchResult && (
+            <div className="p-4 bg-secondary/10 border border-secondary/20 rounded-md space-y-3">
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <span className="font-medium text-muted-foreground">Matricule:</span>
+                  <span className="ml-2">{searchResult.matricule}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Nom:</span>
+                  <span className="ml-2">{searchResult.nom}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Prénom:</span>
+                  <span className="ml-2">{searchResult.prenom}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Série:</span>
+                  <span className="ml-2">{searchResult.serie}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Centre:</span>
+                  <span className="ml-2">{searchResult.centre}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Examen:</span>
+                  <span className="ml-2">{searchResult.examen}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Session:</span>
+                  <span className="ml-2">{searchResult.session}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Moyenne:</span>
+                  <span className="ml-2 font-bold">{searchResult.moyenne}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Mention:</span>
+                  <span className="ml-2">{searchResult.mention}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Décision:</span>
+                  <span className="ml-2">
+                    <Badge className={searchResult.decision === "Admis" ? "bg-secondary text-secondary-foreground" : "bg-destructive text-destructive-foreground"}>
+                      {searchResult.decision}
+                    </Badge>
+                  </span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Rang:</span>
+                  <span className="ml-2">{searchResult.rang}</span>
+                </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Date Publication:</span>
+                  <span className="ml-2">{searchResult.datePublication}</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Results Table */}
       <Card className="mb-6 border-border bg-card">
